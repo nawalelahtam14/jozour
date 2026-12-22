@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="فساتين سيناوية مطرزة">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3E7D6"/><stop offset="1" stop-color="#E0C5A4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="52%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.2" fill="#FFFFFF" opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#dots)"/>
+  <circle cx="400" cy="360" r="300" fill="url(#glow)"/>
+  <circle cx="670" cy="130" r="86" fill="#FFFFFF" opacity=".12"/>
+  <circle cx="120" cy="660" r="120" fill="#FFFFFF" opacity=".08"/>
+  <path d="M0 690 C 180 620 360 740 560 668 C 680 626 760 660 800 640 L 800 800 L 0 800 Z" fill="#000" opacity=".1"/>
+  <g transform="translate(400 388) scale(1.16)">
+    <ellipse cx="0" cy="146" rx="120" ry="18" fill="#000" opacity=".12"/>
+    <path d="M-34 -120 L 34 -120 L 44 -74 L 116 132 C 40 150 -40 150 -116 132 L -44 -74 Z" fill="#174D2A"/>
+    <path d="M-32 -116 L 0 -78 L 32 -116" stroke="#C69A45" stroke-width="6" fill="none"/>
+    <rect x="44" y="-2" width="12" height="70" rx="6" fill="#C69A45" transform="rotate(-14 50 30)"/>
+    <path transform="translate(0 70)" d="M-78 0 L -52 -14 L -26 0 L 0 -14 L 26 0 L 52 -14 L 78 0" stroke="#C69A45" stroke-width="6" fill="none" stroke-linecap="round"/><path transform="translate(0 92)" d="M-78 0 L -52 -14 L -26 0 L 0 -14 L 26 0 L 52 -14 L 78 0" stroke="#C69A45" stroke-width="6" fill="none" stroke-linecap="round"/><path transform="translate(0 114)" d="M-78 0 L -52 -14 L -26 0 L 0 -14 L 26 0 L 52 -14 L 78 0" stroke="#C69A45" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path transform="translate(-84 138)" d="M0 0 L 8 14 L -8 14 Z" fill="#C69A45"/><path transform="translate(-56 138)" d="M0 0 L 8 14 L -8 14 Z" fill="#C69A45"/><path transform="translate(-28 138)" d="M0 0 L 8 14 L -8 14 Z" fill="#C69A45"/><path transform="translate(0 138)" d="M0 0 L 8 14 L -8 14 Z" fill="#C69A45"/><path transform="translate(28 138)" d="M0 0 L 8 14 L -8 14 Z" fill="#C69A45"/><path transform="translate(56 138)" d="M0 0 L 8 14 L -8 14 Z" fill="#C69A45"/><path transform="translate(84 138)" d="M0 0 L 8 14 L -8 14 Z" fill="#C69A45"/></g>
+</svg>
