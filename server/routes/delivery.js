@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { all, get, run, tx } from '../db.js';
 import { auth } from '../auth.js';
-import { bad, logSafe, notify, now, round2, setting, toNum } from '../utils.js';
+import { bad, notify, now, round2, setting, toNum } from '../utils.js';
 import { completeSubOrder } from '../orderService.js';
 
 const router = Router();
