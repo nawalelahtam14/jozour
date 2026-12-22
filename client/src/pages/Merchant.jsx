@@ -13,7 +13,7 @@ const LABELS = {
   active_products: 'منتجات منشورة', pending_products: 'منتجات قيد المراجعة', low_stock: 'منتجات أوشكت على النفاد', total_products: 'إجمالي المنتجات',
   count: 'العدد', qty: 'الكمية', sales: 'المبيعات', orders: 'الطلبات', amount: 'المبلغ', fee: 'العمولة',
 };
-const MONEY_HINT = /sales|total$|balance|amount|commission|earnings|net|fee|gross|withdrawn|price/i;
+const MONEY_HINT = /sales|total$|balance|amount|commission|earnings|net|fee|gross|withdrawn|price|profit|revenue|dues|discounts/i;
 const fmt = (k, v) => {
   if (/rate|percent/i.test(k)) return `${v}%`;
   const n = Number(v);
