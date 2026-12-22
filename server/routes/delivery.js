@@ -38,7 +38,7 @@ router.get('/tasks', (req, res) => {
   else if (filter === 'history') where += " AND so.status = 'delivered'";
   const rows = all(
     `SELECT so.*, o.code AS order_code, o.customer_name, o.phone AS customer_phone, o.governorate, o.city, o.area, o.details, o.notes,
-            o.payment_method, o.total AS order_total, o.payment_status, s.name AS store_name, s.address AS store_address, COALESCE(m.contact_phone, m.whatsapp) AS store_phone,
+            o.payment_method, o.total AS order_total, o.payment_status, s.name AS store_name, s.address AS store_address, m.contact_phone AS store_phone,
             d.id AS delivery_id, d.status AS delivery_status, d.accepted_at AS delivery_accepted_at, d.note AS delivery_note, z.eta_hours, z.supports_cold_chain
      FROM sub_orders so JOIN orders o ON o.id = so.order_id JOIN stores s ON s.id = so.store_id JOIN merchants m ON m.id = s.merchant_id
      LEFT JOIN deliveries d ON d.sub_order_id = so.id LEFT JOIN delivery_zones z ON z.id = so.zone_id
@@ -52,7 +52,7 @@ router.get('/tasks/:id', (req, res) => {
   const agent = agentOf(req);
   const so = get(
     `SELECT so.*, o.code AS order_code, o.customer_name, o.phone AS customer_phone, o.governorate, o.city, o.area, o.details, o.notes,
-            o.payment_method, o.total AS order_total, o.payment_status, s.name AS store_name, s.address AS store_address, COALESCE(m.contact_phone, m.whatsapp) AS store_phone,
+            o.payment_method, o.total AS order_total, o.payment_status, s.name AS store_name, s.address AS store_address, m.contact_phone AS store_phone,
             d.id AS delivery_id, d.status AS delivery_status, z.eta_hours
      FROM sub_orders so JOIN orders o ON o.id = so.order_id JOIN stores s ON s.id = so.store_id JOIN merchants m ON m.id = s.merchant_id
      LEFT JOIN deliveries d ON d.sub_order_id = so.id LEFT JOIN delivery_zones z ON z.id = so.zone_id

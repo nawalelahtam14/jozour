@@ -299,7 +299,7 @@ function orderDetail(orderId, userId = null) {
   const order = get('SELECT * FROM orders WHERE id = ?', [orderId]);
   if (!order || (userId && order.user_id !== userId)) return null;
   const subs = all(
-    `SELECT so.*, s.name AS store_name, s.logo_url AS store_logo, s.address AS store_address, COALESCE(m.contact_phone, m.whatsapp) AS store_phone,
+    `SELECT so.*, s.name AS store_name, s.logo_url AS store_logo, s.address AS store_address, m.contact_phone AS store_phone,
             m.contact_phone AS merchant_phone, m.user_id AS merchant_user_id, da.name AS agent_name, da.phone AS agent_phone,
             z.area AS zone_area, z.eta_hours
      FROM sub_orders so JOIN stores s ON s.id = so.store_id JOIN merchants m ON m.id = so.merchant_id
