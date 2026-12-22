@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="عسل طبيعي">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7E9C7"/><stop offset="1" stop-color="#E7BC6A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="52%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.2" fill="#FFFFFF" opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#dots)"/>
+  <circle cx="400" cy="360" r="300" fill="url(#glow)"/>
+  <circle cx="670" cy="130" r="86" fill="#FFFFFF" opacity=".12"/>
+  <circle cx="120" cy="660" r="120" fill="#FFFFFF" opacity=".08"/>
+  <path d="M0 690 C 180 620 360 740 560 668 C 680 626 760 660 800 640 L 800 800 L 0 800 Z" fill="#000" opacity=".1"/>
+  <g transform="translate(400 388) scale(1.16)">
+    <ellipse cx="0" cy="134" rx="120" ry="18" fill="#000" opacity=".12"/>
+    <rect x="-78" y="-26" width="156" height="160" rx="34" fill="#E7A93A"/>
+    <rect x="-78" y="-26" width="50" height="160" rx="26" fill="#F4C866" opacity=".75"/>
+    <rect x="-88" y="-48" width="176" height="34" rx="14" fill="#8A6243"/>
+    <rect x="-62" y="24" width="124" height="70" rx="10" fill="#F7EBDD" opacity=".92"/>
+    <path d="M-34 60 l 16 -24 l 32 0 l 16 24 l -16 24 l -32 0 Z" fill="#C69A45"/>
+    <path d="M96 -64 L 30 -10" stroke="#8A6243" stroke-width="11" stroke-linecap="round"/>
+    <ellipse cx="34" cy="-4" rx="18" ry="22" fill="#8A6243" transform="rotate(-24 34 -4)"/>
+    <path d="M-108 46 C -96 70 -84 86 -70 100" stroke="#E7A93A" stroke-width="8" stroke-linecap="round" fill="none"/></g>
+</svg>

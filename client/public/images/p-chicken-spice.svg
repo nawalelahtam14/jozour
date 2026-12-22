@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="بهارات فراخ">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3E7CC"/><stop offset="1" stop-color="#E3C48D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="52%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.2" fill="#FFFFFF" opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#dots)"/>
+  <circle cx="400" cy="360" r="300" fill="url(#glow)"/>
+  <circle cx="670" cy="130" r="86" fill="#FFFFFF" opacity=".12"/>
+  <circle cx="120" cy="660" r="120" fill="#FFFFFF" opacity=".08"/>
+  <path d="M0 690 C 180 620 360 740 560 668 C 680 626 760 660 800 640 L 800 800 L 0 800 Z" fill="#000" opacity=".1"/>
+  <g transform="translate(400 388) scale(1.16)">
+    <ellipse cx="0" cy="118" rx="150" ry="22" fill="#000" opacity=".12"/>
+    <path d="M-128 30 C -118 104 118 104 128 30 Z" fill="#8A6243"/>
+    <ellipse cx="0" cy="30" rx="130" ry="28" fill="#A97C57"/>
+    <ellipse cx="0" cy="24" rx="112" ry="22" fill="#5B3A22"/>
+    <circle cx="-58" cy="12" r="30" fill="#B7412F"/><circle cx="-18" cy="-2" r="34" fill="#C69A45"/>
+    <circle cx="34" cy="8" r="31" fill="#C97B2A"/><circle cx="70" cy="16" r="24" fill="#E0B458"/>
+    <circle cx="8" cy="20" r="22" fill="#8E3B27"/><circle cx="-84" cy="22" r="20" fill="#D9A441"/>
+    <path d="M-30 -34 L 66 -92" stroke="#7A4A22" stroke-width="13" stroke-linecap="round"/>
+    <path d="M-18 -22 L 78 -80" stroke="#9C5E2C" stroke-width="13" stroke-linecap="round"/>
+    <g transform="translate(58 -78) rotate(18)"><path d="M0 0 L 26 -14 L 14 12 Z" fill="#5A3418"/><path d="M0 0 L -26 -10 L -8 16 Z" fill="#6B3F1E"/></g>
+    <path d="M-6 -30 C -10 -10 8 2 14 18" stroke="#3E2A17" stroke-width="6" stroke-linecap="round"/>
+    <path transform="translate(-122 58) rotate(-32) scale(0.65)" d="M0 0 C 18 -26 48 -28 62 0 C 42 24 16 24 0 0 Z" fill="#477B42"/></g>
+</svg>
