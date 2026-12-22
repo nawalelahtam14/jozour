@@ -236,7 +236,7 @@ async function main() {
 
   const np = await req('/api/merchant/products', {
     method: 'POST', token: newMerchantToken,
-    body: { name: 'منتج اختبار آلي', description: 'منتج للتجربة', category_id: cats.data.categories[0].id, price: 55, stock: 12, unit_label: 'قطعة', image_url: '/images/p-anise.svg' },
+    body: { name: 'منتج اختبار آلي', description: 'منتج للتجربة', category_id: cats.data.categories[0].id, price: 55, stock: 12, unit_label: 'قطعة', images: ['/images/p-anise.svg'] },
   });
   check('التاجر المعتمد يضيف منتجًا جديدًا', np.status === 201 && np.data?.item?.id, JSON.stringify(np.data).slice(0, 200));
   const newProduct = np.data?.item;
