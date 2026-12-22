@@ -278,6 +278,7 @@ CREATE TABLE IF NOT EXISTS sub_orders (
   total REAL NOT NULL,
   status TEXT NOT NULL DEFAULT 'pending_merchant',
   rejection_reason TEXT,
+  cancellation_reason TEXT,
   is_cold_chain INTEGER NOT NULL DEFAULT 0,
   zone_id INTEGER REFERENCES delivery_zones(id),
   delivery_agent_id INTEGER REFERENCES delivery_agents(id),
