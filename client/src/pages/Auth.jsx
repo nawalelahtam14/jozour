@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { api, useAuth } from '../api.js';
+import { api } from '../api.js';
+import { useAuth } from '../auth.jsx';
 import { Field, ImageUploader, Logo, useToast } from '../ui.jsx';
 
 function homeFor(role) {

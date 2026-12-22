@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { useAuth } from './api.js';
+import { useAuth } from './auth.jsx';
 import { CartProvider, Footer, Header, Loader, ToastProvider, Empty, Logo } from './ui.jsx';
 import { Home, CategoryPage, ProductPage, SearchPage, StorePage, FavoritesPage, Onboarding, Splash } from './pages/Shop.jsx';
 import { CartPage, CheckoutPage } from './pages/CartCheckout.jsx';

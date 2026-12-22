@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { api, money, useAuth, dayAr } from '../api.js';
+import { api, money, dayAr } from '../api.js';
+import { useAuth } from '../auth.jsx';
 import { Empty, Loader, Logo, ProductCard, ProductGrid, Stars, TreeIcon, useCart, useToast } from '../ui.jsx';
 
 const CAT_ICON = { attara: '🌿', olive: '🫒', handmade: '🧵', fish: '🐟' };

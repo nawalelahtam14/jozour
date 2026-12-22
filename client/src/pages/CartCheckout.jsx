@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { api, money, useAuth } from '../api.js';
+import { api, money } from '../api.js';
+import { useAuth } from '../auth.jsx';
 import { Empty, Field, Loader, useCart, useToast } from '../ui.jsx';
 
 /* ---------------- Cart ---------------- */

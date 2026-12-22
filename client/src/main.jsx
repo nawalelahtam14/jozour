@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { AuthProvider } from './api.js';
+import { AuthProvider } from './auth.jsx';
 import App from './App.jsx';
 import './styles.css';
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, dateAr, money, useAuth } from '../api.js';
+import { api, dateAr, money } from '../api.js';
+import { useAuth } from '../auth.jsx';
 import { Empty, Field, Loader, NavTabs, StatusChip, useToast } from '../ui.jsx';
 
 /* ---------------- Orders ---------------- */

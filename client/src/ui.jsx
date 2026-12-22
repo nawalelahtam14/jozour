@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { api, money, useAuth } from './api.js';
+import { api, money } from './api.js';
+import { useAuth } from './auth.jsx';
 
 /* ---------- Toast ---------- */
 const ToastCtx = createContext(() => {});
