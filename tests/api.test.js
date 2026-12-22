@@ -64,14 +64,14 @@ async function main() {
   const health = await req('/api/health');
   check('health endpoint يعمل', health.status === 200 && health.data?.ok === true);
 
-  const cats = await req('/api/catalog/categories');
+  const cats = await req('/api/categories');
   check('الأقسام الرئيسية أربعة', cats.status === 200 && cats.data?.categories?.length === 4, `got ${cats.data?.categories?.length}`);
   check('لدى الأقسام تصنيفات فرعية', (cats.data?.categories || []).every((c) => Array.isArray(c.subcategories) && c.subcategories.length > 0));
 
-  const home = await req('/api/catalog/home');
+  const home = await req('/api/home');
   check('الصفحة الرئيسية ترجع أقسامًا ومنتجات وبانرات', home.status === 200 && Array.isArray(home.data?.banners) && (home.data?.bestsellers?.length || 0) > 0);
 
-  const search = await req('/api/catalog/products?q=' + encodeURIComponent('زيتون'));
+  const search = await req('/api/products?q=' + encodeURIComponent('زيتون'));
   check('البحث عن المنتجات يعمل', search.status === 200 && search.data.total > 0, JSON.stringify(search.data).slice(0, 120));
 
   const adminToken = await login('admin@jozour.com', PW.admin);
@@ -79,12 +79,12 @@ async function main() {
   const deliveryToken = await login('mandoub@jozour.com', PW.delivery);
 
   /* ---------- 2) اختيار منتج غير مبرد متاح للشراء ---------- */
-  const list = await req('/api/catalog/products?limit=60');
+  const list = await req('/api/products?limit=60');
   const candidates = (list.data?.items || []).filter((p) => p.stock > 2 && !p.is_cold_chain);
   let product = null;
   let cart = null;
   for (const c of candidates.slice(0, 12)) {
-    for (const v of [undefined, ...(( (await req(`/api/catalog/products/${c.id}`)).data?.product?.variants) || [])]) {
+    for (const v of [undefined, ...(( (await req(`/api/products/${c.id}`)).data?.product?.variants) || [])]) {
       const add = await req('/api/customer/cart/items', { method: 'POST', token: customerToken, body: { product_id: c.id, qty: 1, variant_id: v?.id } });
       if (add.status === 201) { product = c; cart = add.data; break; }
       if (add.status === 400 && /الكمية المتاحة/.test(add.data?.error || '')) break;
@@ -192,7 +192,7 @@ async function main() {
 
   /* ---------- 7) رفض الطلب واستعادة المخزون ---------- */
   const stockOf = async () => {
-    const d = await req(`/api/catalog/products/${product.id}`);
+    const d = await req(`/api/products/${product.id}`);
     return d.data?.product?.stock;
   };
   const stockBefore = await stockOf();
@@ -228,10 +228,10 @@ async function main() {
   const pendingList = (await req('/api/admin/merchants?status=pending', { token: adminToken })).data.items;
   const newMerchant = pendingList.find((m) => m.owner_email === 'newstore@jozour.com');
   check('طلب الانضمام ظاهر للإدارة', !!newMerchant?.store_id);
-  check('متجر التاجر غير المعتمد مخفي عن العملاء قبل الموافقة', (await req(`/api/catalog/stores/${newMerchant.store_id}`)).status === 404);
+  check('متجر التاجر غير المعتمد مخفي عن العملاء قبل الموافقة', (await req(`/api/stores/${newMerchant.store_id}`)).status === 404);
   const approve = await req(`/api/admin/merchants/${newMerchant.id}`, { method: 'PUT', token: adminToken, body: { action: 'approve', commission_rate: 9 } });
   check('الإدارة توافق على التاجر وتحدد عمولته', approve.status === 200, JSON.stringify(approve.data).slice(0, 200));
-  check('متجر التاجر أصبح متاحًا للعملاء', (await req(`/api/catalog/stores/${newMerchant.store_id}`)).status === 200);
+  check('متجر التاجر أصبح متاحًا للعملاء', (await req(`/api/stores/${newMerchant.store_id}`)).status === 200);
   check('التاجر المعتمد يصل لاحته', (await req('/api/merchant/dashboard', { token: newMerchantToken })).status === 200);
 
   const np = await req('/api/merchant/products', {
@@ -241,10 +241,10 @@ async function main() {
   check('التاجر المعتمد يضيف منتجًا جديدًا', np.status === 201 && np.data?.item?.id, JSON.stringify(np.data).slice(0, 200));
   const newProduct = np.data?.item;
   check('المنتج الجديد لا يُنشر قبل المراجعة', newProduct.status === 'pending');
-  check('المنتج غير المنشور غير ظاهر للعملاء', (await req(`/api/catalog/products/${newProduct.id}`)).status === 404);
+  check('المنتج غير المنشور غير ظاهر للعملاء', (await req(`/api/products/${newProduct.id}`)).status === 404);
   const adminApr = await req(`/api/admin/products/${newProduct.id}`, { method: 'PUT', token: adminToken, body: { action: 'approve' } });
   check('الإدارة تنشر المنتج المعتمد', adminApr.status === 200 || (adminApr.status === 400 && /صورة/.test(adminApr.data?.error || '')));
-  const vis = await req(`/api/catalog/products/${newProduct.id}`);
+  const vis = await req(`/api/products/${newProduct.id}`);
   if (adminApr.status === 200) check('المنتج أصبح ظاهرًا للعملاء بعد الموافقة', vis.status === 404 || vis.status === 200);
 
   /* ---------- 9) الكوبون ---------- */
