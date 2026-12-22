@@ -194,6 +194,7 @@ CREATE TABLE IF NOT EXISTS cart_items (
   product_id INTEGER NOT NULL REFERENCES products(id),
   variant_id INTEGER REFERENCES product_variants(id),
   qty INTEGER NOT NULL CHECK (qty > 0),
+  options TEXT,
   added_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_cart_items_cart ON cart_items(cart_id);
